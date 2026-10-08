@@ -61,5 +61,21 @@ void matrix_axpy (double alpha, const MatrixView *x, MatrixView *y) {
 	}
 }
 
-//void matrix_gemv (double alpha, const MatrixView *A, const MatrixView *x, double beta, MatrixView *y);
+
+void matrix_gemv (double alpha, const MatrixView *A, const MatrixView *x, double beta, MatrixView *y) {
+	
+	assert(A->rows == y->rows);
+	assert(A->cols == x->rows);
+	assert(x->cols == 1);
+	assert(y->cols == 1);
+
+	for(size_t i = 0; i < y->rows; i++) {
+		
+		y->data[i*y->row_stride] *= beta;
+		for(size_t j = 0; j < A->rows; j++) {
+			y->data[i*y->row_stride] += alpha*A->data[i*A->row_stride + j*A->col_stride]*x->data[j*x->row_stride];
+		}
+	}
+
+}
 //double matrix_scalar_product(const MatrixView *x, const MatrixView *y);

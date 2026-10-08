@@ -14,6 +14,16 @@ int main () {
 	MatrixView expected = { .rows = 3, .cols = 1, .row_stride = 1, .col_stride = 1, .data = expected_data};
 
 	assert(matrix_approximately_equal(&y, &expected, 1e-15));
+
+	
+	double A_data[3*3] = {1, 2, 3, 4, 5, 6, 7, 8, 9};
+	MatrixView A = { .rows = 3, .cols = 3, .row_stride = 3, .col_stride = 1, .data = A_data};
+
+	matrix_gemv(1, &A, &x, 0.5, &y);
+
+	double expected_gemv_data[3] = {9, 28, 47};
+	MatrixView expected_gemv = { .rows = 3, .cols = 1, .row_stride = 1, .col_stride = 1, .data = expected_gemv_data};
+	assert(matrix_approximately_equal(&y, &expected_gemv, 1e-15));
 	
 	return 0;
 }
