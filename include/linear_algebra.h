@@ -32,7 +32,7 @@ void crs_printer(const CSRMatrix *A);
 
 typedef struct {
 	size_t row;
-	size_t column;
+	size_t col;
 	double data;
 } COOEntry;
 
