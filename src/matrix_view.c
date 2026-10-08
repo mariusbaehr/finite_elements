@@ -1,0 +1,67 @@
+#include "../include/linear_algebra.h"
+#include <assert.h>
+#include <stdio.h>
+#include <stdbool.h>
+
+void matrix_view_printer(const MatrixView *A) {
+
+	printf("[");
+	for (size_t row = 0; row < A->rows; row++) {
+
+		if (row != 0) {
+			printf(" ");
+		}
+		printf("[");
+
+		for (size_t col = 0; col < A->cols - 1; col++) {
+			printf("%f, ", A->data[row*A->row_stride + col*A->col_stride]);
+		}
+		printf("%f]", A->data[row*A->row_stride + (A->cols - 1)*A->col_stride]);
+
+		if (row == A->rows - 1) {
+			printf("]\n");
+		} else {
+			printf("\n");
+		}
+
+	}
+}
+
+
+bool matrix_approximately_equal(const MatrixView *A, const MatrixView *B, double tol) {
+
+	assert(A->rows == B->rows);
+	assert(A->cols == B->cols);
+
+	for (size_t row = 0; row < A->rows; row++) {
+		for (size_t col = 0; col < A->cols; col++) {
+
+			double distance = B->data[row*B->row_stride + col*B->col_stride] - A->data[row*A->row_stride + col*A->col_stride];
+
+			if ( (distance > tol) || (-distance > tol) ){
+				return false;
+			}
+
+		}
+	}
+
+	return true;
+
+}
+
+
+void matrix_axpy (double alpha, const MatrixView *x, MatrixView *y) {
+	
+	assert(x->rows == y->rows);
+	assert(x->cols == y->cols);
+
+	for (size_t row = 0; row < x->rows; row++) {
+		for (size_t col = 0; col < x->cols; col++) {
+			y->data[row*y->row_stride + col*y->col_stride] += alpha*x->data[row*x->row_stride + col*x->col_stride];
+		}
+	}
+	
+}
+
+//void matrix_gemv (double alpha, const MatrixView *A, const MatrixView *x, double beta, MatrixView *y);
+//double matrix_scalar_product(const MatrixView *x, const MatrixView *y);
