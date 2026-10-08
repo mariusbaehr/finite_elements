@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include <stdbool.h>
 
 typedef struct {
 	size_t rows;
@@ -8,6 +9,8 @@ typedef struct {
 	double *data;
 } MatrixView;
 
+void matrix_view_printer(const MatrixView *A);
+bool matrix_approximately_equal(const MatrixView *A, const MatrixView *B, double tol);
 void matrix_axpy (double alpha, const MatrixView *x, MatrixView *y);
 void matrix_gemv (double alpha, const MatrixView *A, const MatrixView *x, double beta, MatrixView *y);
 double matrix_scalar_product(const MatrixView *x, const MatrixView *y);
