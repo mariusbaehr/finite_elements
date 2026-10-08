@@ -34,7 +34,7 @@ struct coo_entry{
 	size_t column;
 	double data;
 };
-typedef coo_entry COOEntry;
+typedef struct coo_entry COOEntry;
 
 struct coo_list{
 	size_t rows;
