@@ -53,14 +53,12 @@ bool matrix_approximately_equal(const MatrixView *A, const MatrixView *B, double
 void matrix_axpy (double alpha, const MatrixView *x, MatrixView *y) {
 	
 	assert(x->rows == y->rows);
-	assert(x->cols == y->cols);
+	assert(x->cols == 1);
+	assert(y->cols == 1);
 
-	for (size_t row = 0; row < x->rows; row++) {
-		for (size_t col = 0; col < x->cols; col++) {
-			y->data[row*y->row_stride + col*y->col_stride] += alpha*x->data[row*x->row_stride + col*x->col_stride];
-		}
+	for(size_t row = 0; row < x->rows; row++) {
+		y->data[row*y->row_stride] += alpha*x->data[row*x->row_stride];
 	}
-	
 }
 
 //void matrix_gemv (double alpha, const MatrixView *A, const MatrixView *x, double beta, MatrixView *y);
