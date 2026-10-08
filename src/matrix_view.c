@@ -78,4 +78,19 @@ void matrix_gemv (double alpha, const MatrixView *A, const MatrixView *x, double
 	}
 
 }
-//double matrix_scalar_product(const MatrixView *x, const MatrixView *y);
+
+
+double matrix_scalar_product(const MatrixView *x, const MatrixView *y) {
+
+	assert(x->rows == y->rows);
+	assert(x->cols == 1);
+	assert(y->cols == 1);
+
+	double scalar_product = 0;
+	
+	for(size_t row = 0; row < x->rows; row++) {
+		scalar_product += y->data[row*y->row_stride] * x->data[row*x->row_stride];
+	}
+
+	return scalar_product;
+}

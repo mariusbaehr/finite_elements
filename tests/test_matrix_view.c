@@ -24,6 +24,8 @@ int main () {
 	double expected_gemv_data[3] = {9, 28, 47};
 	MatrixView expected_gemv = { .rows = 3, .cols = 1, .row_stride = 1, .col_stride = 1, .data = expected_gemv_data};
 	assert(matrix_approximately_equal(&y, &expected_gemv, 1e-15));
+
+	assert(matrix_scalar_product(&x, &y) == 3*9 + 2*28 + 1*47);
 	
 	return 0;
 }
