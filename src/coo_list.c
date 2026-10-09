@@ -32,4 +32,9 @@ void coo_push_back(COOList *coo_list, size_t row, size_t col, double data) {
 	coo_list->length +=1;
 
 }
-//void coo_free(COOList *coo_list);
+
+
+void coo_free(COOList *coo_list) {
+	free(coo_list->coo_entries);
+	free(coo_list);
+}
