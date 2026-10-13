@@ -36,3 +36,8 @@ test: tests
 	for test in $(TEST_BIN); do \
 		$$test; \
 	done
+
+HEADER := $(wildcard include/*.h)
+
+lint: 
+	clang-format -i $(SRC) $(TEST_SRC) $(HEADER)
