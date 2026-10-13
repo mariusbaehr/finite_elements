@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-void insertion_sort(void *array, size_t length, size_t element_size,
+void insertion_sort(const void *array, const size_t length, const size_t element_size,
                     int (*comparator)(const void *, const void *)) {
 
     if (length <= 1) {
