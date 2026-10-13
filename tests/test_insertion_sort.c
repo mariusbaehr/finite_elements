@@ -27,7 +27,7 @@ int main() {
     }
 
     int *array_expected = malloc(length * sizeof(int));
-    memcpy(array_expected, array, sizeof(int) * length);
+    memcpy(array_expected, array, length * sizeof(int));
     qsort(array_expected, length, sizeof(int), compare_int);
 
     insertion_sort(array, length, sizeof(int), compare_int);
