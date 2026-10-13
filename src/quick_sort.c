@@ -1,11 +1,16 @@
 #include "../include/algorithms.h"
 #include <stdlib.h>
 
+
+size_t base_case_length = 128; //TODO Test value
+
+
 void quick_sort(const void *array, const size_t length, const size_t element_size,
                 int (*comparator)(const void *, const void *)) {
 
-    if (length <= 1) {
-        return;
+    if (length <= base_case_length) {
+		insertion_sort(array, length, element_size, comparator);
+		return;
     }
 
     char *pivot = (char *)array + element_size * (rand() % length);
