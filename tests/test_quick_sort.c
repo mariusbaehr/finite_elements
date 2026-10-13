@@ -17,7 +17,6 @@ int compare_int(const void *element1, const void *element2) {
     }
 }
 
-
 int main() {
 
     size_t length = 1000;
