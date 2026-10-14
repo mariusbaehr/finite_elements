@@ -1,8 +1,50 @@
+#include "../include/algorithms.h"
 #include "../include/linear_algebra.h"
 #include <assert.h>
 
-// CSRMatrix *csr_from_coo(const COOList *coo_list); //TODO: Summ elements with
-// same coordinates
+int compare_row_then_col(const void *element1, const void *element2) {
+
+    COOEntry *coo_entry1 = (COOEntry *)element1;
+    COOEntry *coo_entry2 = (COOEntry *)element2;
+
+    if (coo_entry1->row < coo_entry2->row) {
+        return -1;
+    } else if (coo_entry1->row > coo_entry2->row) {
+        return 1;
+    }
+
+    if (coo_entry1->col < coo_entry2->col) {
+        return -1;
+    } else if (coo_entry1->col > coo_entry2->col) {
+        return 1;
+    }
+
+    return 0;
+}
+
+CSRMatrix *csr_from_coo(const COOList *coo_list) {
+    // TODO: Sum elements with same coordinates, or assert that there are non!
+
+    CSRMatrix *csr_matrix = malloc(sizeof(CSRMatrix));
+    csr_matrix->rows = coo_list->rows;
+    csr_matrix->cols = coo_list->cols;
+    csr_matrix->data_count = coo_list->length;
+    csr_matrix->data = malloc(csr_matrix->data_count * sizeof(double));
+    csr_matrix->col_index = malloc(csr_matrix->data_count * sizeof(size_t));
+    csr_matrix->row_prefix = calloc(csr_matrix->rows + 1, sizeof(size_t));
+
+    quick_sort(coo_list->coo_entries, coo_list->length, sizeof(COOEntry),
+               compare_row_then_col);
+
+    for (size_t i = 0; i < coo_list->length; i++) {
+        csr_matrix->data[i] = coo_list->coo_entries[i].data;
+        csr_matrix->col_index[i] = coo_list->coo_entries[i].col;
+        csr_matrix->row_prefix[coo_list->coo_entries[i].row]++;
+    }
+
+    exclusive_scan(csr_matrix->row_prefix, csr_matrix->rows + 1);
+}
+
 COOList *coo_list_empty(size_t rows, size_t cols, size_t capacity) {
 
     COOList *coo_list = malloc(sizeof(COOList));
