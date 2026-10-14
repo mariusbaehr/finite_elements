@@ -8,8 +8,6 @@ void exclusive_scan(size_t *array, size_t length) {
 
         size_t tmp = array[i];
         array[i] = exclusive_sum;
-		exclusive_sum += tmp;
-
+        exclusive_sum += tmp;
     }
-
 }
