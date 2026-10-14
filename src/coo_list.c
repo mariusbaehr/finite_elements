@@ -1,6 +1,7 @@
 #include "../include/algorithms.h"
 #include "../include/linear_algebra.h"
 #include <assert.h>
+#include <stdlib.h>
 
 int compare_row_then_col(const void *element1, const void *element2) {
 
@@ -43,6 +44,8 @@ CSRMatrix *csr_from_coo(const COOList *coo_list) {
     }
 
     exclusive_scan(csr_matrix->row_prefix, csr_matrix->rows + 1);
+
+    return csr_matrix;
 }
 
 COOList *coo_list_empty(size_t rows, size_t cols, size_t capacity) {
