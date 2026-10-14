@@ -6,3 +6,5 @@ void insertion_sort(void *array, size_t length, size_t element_size,
                     int (*comparator)(const void *, const void *));
 void quick_sort(void *array, size_t length, size_t element_size,
                 int (*comparator)(const void *, const void *));
+
+void exclusive_scan(size_t *array, size_t length);
