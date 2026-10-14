@@ -3,8 +3,7 @@
 
 size_t base_case_length = 128; // TODO Test value
 
-void quick_sort(const void *array, const size_t length,
-                const size_t element_size,
+void quick_sort(void *array, size_t length, size_t element_size,
                 int (*comparator)(const void *, const void *)) {
 
     if (length <= base_case_length) {
