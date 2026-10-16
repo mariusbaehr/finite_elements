@@ -51,4 +51,4 @@ void coo_push_back(COOList *coo_list, size_t row, size_t col, double data);
 void coo_free(COOList *coo_list);
 
 void conjugate_gradients(const CSRMatrix *A, const MatrixView *y,
-                         MatrixView *x0, double tolerance);
+                         MatrixView *x0, double tol);
