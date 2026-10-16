@@ -50,5 +50,5 @@ COOList *coo_list_empty(size_t rows, size_t cols, size_t capacity);
 void coo_push_back(COOList *coo_list, size_t row, size_t col, double data);
 void coo_free(COOList *coo_list);
 
-void conjugate_gradients(const CSRMatrix *A, const MatrixView *y,
+void conjugate_gradient(const CSRMatrix *A, const MatrixView *y,
                          MatrixView *x0, double tol);
