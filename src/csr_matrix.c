@@ -4,7 +4,29 @@
 #include <stdlib.h>
 
 void csr_gemv(double alpha, const CSRMatrix *A, const MatrixView *x,
-              double beta, MatrixView *y);
+              double beta, MatrixView *y) {
+
+    assert(A->cols == x->rows);
+    assert(A->rows == y->rows);
+    assert(x->cols == 1);
+    assert(y->cols == 1);
+
+    for (size_t row = 0; row < y->rows; row++) {
+        y->data[row * y->row_stride] *= beta;
+    }
+
+    size_t row = 0;
+    for (size_t element = 0; element < A->data_count; element++) {
+
+        if (A->row_prefix[row + 1] == element) {
+            row++;
+        }
+
+        size_t col = A->col_index[element];
+        y->data[row * y->row_stride] +=
+            A->data[element] * x->data[col * x->row_stride];
+    }
+}
 
 void csr_free(CSRMatrix *A) {
 
