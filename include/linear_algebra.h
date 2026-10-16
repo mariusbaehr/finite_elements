@@ -16,6 +16,7 @@ void matrix_axpy(double alpha, const MatrixView *x, MatrixView *y);
 void matrix_gemv(double alpha, const MatrixView *A, const MatrixView *x,
                  double beta, MatrixView *y);
 double matrix_scalar_product(const MatrixView *x, const MatrixView *y);
+void matrix_scal(double alpha, MatrixView *y);
 
 typedef struct {
     size_t rows;
