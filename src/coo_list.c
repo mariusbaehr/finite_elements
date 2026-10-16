@@ -50,6 +50,7 @@ CSRMatrix *csr_from_coo(const COOList *coo_list) {
 
 COOList *coo_list_empty(size_t rows, size_t cols, size_t capacity) {
 
+    assert(capacity > 0);
     COOList *coo_list = malloc(sizeof(COOList));
 
     coo_list->rows = rows;
@@ -69,12 +70,12 @@ void coo_push_back(COOList *coo_list, size_t row, size_t col, double data) {
     if (coo_list->length >= coo_list->capacity) {
         coo_list->capacity *= 2;
         coo_list->coo_entries = realloc(coo_list->coo_entries,
-                                        sizeof(COOEntry) * coo_list->capacity);
+                                        coo_list->capacity * sizeof(COOEntry));
     }
 
     coo_list->coo_entries[coo_list->length] =
         (COOEntry){.row = row, .col = col, .data = data};
-    coo_list->length += 1;
+    coo_list->length++;
 }
 
 void coo_free(COOList *coo_list) {
