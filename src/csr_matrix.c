@@ -24,7 +24,7 @@ void csr_gemv(double alpha, const CSRMatrix *A, const MatrixView *x,
 
         size_t col = A->col_index[element];
         y->data[row * y->row_stride] +=
-            A->data[element] * x->data[col * x->row_stride];
+            alpha * A->data[element] * x->data[col * x->row_stride];
     }
 }
 
