@@ -29,7 +29,7 @@ typedef struct {
 void csr_gemv(double alpha, const CSRMatrix *A, const MatrixView *x,
               double beta, MatrixView *y);
 void csr_free(CSRMatrix *A);
-void crs_printer(const CSRMatrix *A);
+void csr_printer(const CSRMatrix *A);
 
 typedef struct {
     size_t row;

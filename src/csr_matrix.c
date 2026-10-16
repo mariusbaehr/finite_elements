@@ -14,7 +14,7 @@ void csr_free(CSRMatrix *A) {
     free(A);
 }
 
-void crs_printer(const CSRMatrix *A) {
+void csr_printer(const CSRMatrix *A) {
 
     size_t row = 0;
     size_t col = 0;
