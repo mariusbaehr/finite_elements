@@ -94,3 +94,13 @@ double matrix_scalar_product(const MatrixView *x, const MatrixView *y) {
 
     return scalar_product;
 }
+
+void matrix_scale(double alpha, MatrixView *y) {
+
+    for (size_t row = 0; row < y->rows; row++) {
+        for (size_t col = 0; col < y->cols; col++) {
+
+            y->data[row * y->row_stride + col * y->col_stride] *= alpha;
+        }
+    }
+}
