@@ -104,3 +104,22 @@ void matrix_scale(double alpha, MatrixView *y) {
         }
     }
 }
+
+MatrixView *matrix_zero(size_t rows, size_t cols) {
+
+    MatrixView *A = malloc(sizeof(MatrixView));
+    A->rows = rows;
+    A->cols = cols;
+    A->row_stride = cols;
+    A->col_stride = 1;
+    A->data = calloc(rows * cols, sizeof(double));
+
+    return A;
+}
+
+// MatrixView *matrix_copy(const MatrixView *A);
+void matrix_free(MatrixView *A) {
+
+    free(A->data);
+    free(A);
+}

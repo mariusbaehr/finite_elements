@@ -49,5 +49,17 @@ int main() {
 
     assert(matrix_approximately_equal(&B, &C, 1e-15));
 
+    MatrixView *Z = matrix_zero(3, 2);
+    double Z_expected_data[3 * 2] = {0, 0, 0, 0, 0, 0};
+    MatrixView Z_expected = {.rows = 3,
+                             .cols = 2,
+                             .row_stride = 2,
+                             .col_stride = 1,
+                             .data = Z_expected_data};
+
+    assert(matrix_approximately_equal(Z, &Z_expected, 1e-15));
+
+    matrix_free(Z);
+
     return 0;
 }
