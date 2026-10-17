@@ -17,6 +17,9 @@ void matrix_gemv(double alpha, const MatrixView *A, const MatrixView *x,
                  double beta, MatrixView *y);
 double matrix_scalar_product(const MatrixView *x, const MatrixView *y);
 void matrix_scale(double alpha, MatrixView *y);
+MatrixView *matrix_zero(size_t rows, size_t cols);
+MatrixView *matrix_copy(const MatrixView *A);
+void matrix_free(MatrixView *A);
 
 typedef struct {
     size_t rows;
