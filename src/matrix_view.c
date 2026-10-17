@@ -117,7 +117,26 @@ MatrixView *matrix_zero(size_t rows, size_t cols) {
     return A;
 }
 
-// MatrixView *matrix_copy(const MatrixView *A);
+MatrixView *matrix_copy(const MatrixView *A) {
+    // Makes a continous row major copy
+
+    MatrixView *Copy = malloc(sizeof(MatrixView));
+    Copy->rows = A->rows;
+    Copy->cols = A->cols;
+    Copy->row_stride = Copy->cols;
+    Copy->col_stride = 1;
+    Copy->data = malloc(Copy->rows * Copy->cols * sizeof(double));
+
+    for (size_t row = 0; row < Copy->rows; row++) {
+        for (size_t col = 0; col < Copy->cols; col++) {
+            Copy->data[row * Copy->row_stride + col * Copy->col_stride] =
+                A->data[row * A->row_stride + col * A->col_stride];
+        }
+    }
+
+    return Copy;
+}
+
 void matrix_free(MatrixView *A) {
 
     free(A->data);

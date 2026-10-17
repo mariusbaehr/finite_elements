@@ -14,10 +14,10 @@ int main() {
 
     double a_expected_data[3] = {-2, 0, 2};
     MatrixView a_expected = {.rows = 3,
-                           .cols = 1,
-                           .row_stride = 1,
-                           .col_stride = 1,
-                           .data = a_expected_data};
+                             .cols = 1,
+                             .row_stride = 1,
+                             .col_stride = 1,
+                             .data = a_expected_data};
 
     assert(matrix_approximately_equal(&a, &a_expected, 1e-15));
 
@@ -29,10 +29,10 @@ int main() {
 
     double a2_expected_data[3] = {9, 28, 47};
     MatrixView a2_expected = {.rows = 3,
-                                .cols = 1,
-                                .row_stride = 1,
-                                .col_stride = 1,
-                                .data = a2_expected_data};
+                              .cols = 1,
+                              .row_stride = 1,
+                              .col_stride = 1,
+                              .data = a2_expected_data};
     assert(matrix_approximately_equal(&a, &a2_expected, 1e-15));
 
     assert(matrix_scalar_product(&b, &a) == 3 * 9 + 2 * 28 + 1 * 47);
@@ -60,6 +60,20 @@ int main() {
     assert(matrix_approximately_equal(f, &f_expected, 1e-15));
 
     matrix_free(f);
+
+    double g_data[3 * 3] = {1, 2, 3, 4, 5, 6, 7, 8, 9};
+
+    MatrixView g_view2 = {
+        .rows = 1, .cols = 5, .row_stride = 0, .col_stride = 2, .data = g_data};
+
+    MatrixView *g_view2_copy = matrix_copy(&g_view2);
+
+    for (size_t i = 0; i < 5; i++) {
+        assert(g_view2_copy->data[i] == 1 + i * 2);
+        // Specifically test that underlying data is continuous;
+    }
+
+    matrix_free(g_view2_copy);
 
     return 0;
 }
