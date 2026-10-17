@@ -41,14 +41,13 @@ int main() {
     MatrixView B = {
         .rows = 3, .cols = 3, .row_stride = 3, .col_stride = 1, .data = A_data};
 
-	matrix_scale(0.5, &B);
+    matrix_scale(0.5, &B);
 
     double C_data[3 * 3] = {0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5};
     MatrixView C = {
         .rows = 3, .cols = 3, .row_stride = 3, .col_stride = 1, .data = A_data};
-	
-	assert(matrix_approximately_equal(&B, &C, 1e-15));
 
+    assert(matrix_approximately_equal(&B, &C, 1e-15));
 
     return 0;
 }
