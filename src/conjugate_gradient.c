@@ -44,7 +44,7 @@ Status conjugate_gradient(const CSRMatrix *A, const MatrixView *y,
                                                   conjugate_descent_direction);
 
         matrix_axpy(step_length, descent_direction, x0);
-        matrix_axpy(step_length, conjugate_descent_direction, residual);
+        matrix_axpy(-1 * step_length, conjugate_descent_direction, residual);
         csr_gemv(1, Preconditioner, residual, 0, preconditioner_times_residual);
 
         descent_multiplier = 1 / squared_error;
@@ -52,7 +52,7 @@ Status conjugate_gradient(const CSRMatrix *A, const MatrixView *y,
             matrix_scalar_product(residual, preconditioner_times_residual);
         descent_multiplier *= squared_error;
 
-        matrix_scale(-descent_multiplier, descent_direction);
+        matrix_scale(descent_multiplier, descent_direction);
         matrix_axpy(1, preconditioner_times_residual, descent_direction);
 
         if (squared_error < tol * tol) {
