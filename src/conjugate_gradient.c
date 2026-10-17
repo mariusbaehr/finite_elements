@@ -61,5 +61,10 @@ Status conjugate_gradient(const CSRMatrix *A, const MatrixView *y,
         }
     }
 
+    matrix_free(residual);
+    matrix_free(descent_direction);
+    matrix_free(preconditioner_times_residual);
+    matrix_free(conjugate_descent_direction);
+
     return status;
 }
