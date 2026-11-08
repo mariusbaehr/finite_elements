@@ -1,3 +1,6 @@
+#ifndef LINEAR_ALGEBRA_H
+#define LINEAR_ALGEBRA_H
+
 #include <stdbool.h>
 #include <stdlib.h>
 
@@ -58,3 +61,5 @@ typedef enum { SUCCESSFUL = 0, MAX_ITERATIONS_REACHED } Status;
 Status conjugate_gradient(const CSRMatrix *A, const MatrixView *y,
                           MatrixView *x0, const CSRMatrix *Preconditioner,
                           double tol);
+
+#endif
