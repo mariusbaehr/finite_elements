@@ -4,6 +4,7 @@ CFLAGS := -std=c17 \
           -Wall -Wextra -Wpedantic \
           -fsanitize=address,undefined \
           -g \
+		  -lm \
           -Iinclude
 
 SRC := $(wildcard src/*.c)
