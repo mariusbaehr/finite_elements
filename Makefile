@@ -5,7 +5,8 @@ CFLAGS := -std=c17 \
           -fsanitize=address,undefined \
           -g \
 		  -lm \
-          -Iinclude
+          -Iinclude \
+		  -lgmsh
 
 SRC := $(wildcard src/*.c)
 OBJ := $(patsubst src/%.c,build/obj/%.o,$(SRC))
