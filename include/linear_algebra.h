@@ -52,7 +52,7 @@ typedef struct {
     COOEntry *coo_entries;
 } COOList;
 
-CSRMatrix *csr_from_coo(const COOList *coo_list);
+CSRMatrix *csr_from_coo(COOList *coo_list);
 COOList *coo_list_empty(size_t rows, size_t cols, size_t capacity);
 void coo_push_back(COOList *coo_list, size_t row, size_t col, double data);
 void coo_free(COOList *coo_list);
