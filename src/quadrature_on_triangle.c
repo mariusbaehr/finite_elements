@@ -79,7 +79,9 @@ QuadratureRule quadrature_rules[MAX_ORDER] = {
 
     [3] = {.points_count = 6, .points = &points4, .weights = &weights4}};
 
-double quadrature_on_triangle(int order, double (*integrand)(MatrixView *)) {
+double quadrature_on_triangle(int order,
+                              double (*integrand)(MatrixView *, void *),
+                              void *data) {
 
     assert(order <= MAX_ORDER);
 
@@ -98,7 +100,8 @@ double quadrature_on_triangle(int order, double (*integrand)(MatrixView *)) {
                             &points->data[i * points->row_stride]};
         // Returns points[i,:].T
         // Does only work if point1,point2... are the rows of points
-        integral += weights->data[weights->row_stride * i] * integrand(&point);
+        integral +=
+            weights->data[weights->row_stride * i] * integrand(&point, data);
     }
 
     return integral;

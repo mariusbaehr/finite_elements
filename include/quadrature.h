@@ -3,5 +3,7 @@
 
 #include "linear_algebra.h"
 
-double quadrature_on_triangle(int order, double (*integrand)(MatrixView *));
+double quadrature_on_triangle(int order,
+                              double (*integrand)(MatrixView *, void *),
+                              void *data);
 #endif
