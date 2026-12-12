@@ -8,8 +8,11 @@ int main() {
     for (size_t i = 0; i < 4; i++) {
         coo_push_back(A_list, i, 3 - i, i);
     }
-    coo_push_back(A_list, 1, 3, 13);
-    coo_push_back(A_list, 3, 1, 31);
+    coo_push_back(A_list, 1, 3, 3);
+    coo_push_back(A_list, 1, 3, 3);
+    coo_push_back(A_list, 1, 3, 7);
+    coo_push_back(A_list, 3, 1, -31);
+    coo_push_back(A_list, 3, 1, 62);
 
     CSRMatrix *A = csr_from_coo(A_list);
     coo_free(A_list);

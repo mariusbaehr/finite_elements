@@ -23,8 +23,30 @@ int compare_row_then_col(const void *element1, const void *element2) {
     return 0;
 }
 
-CSRMatrix *csr_from_coo(const COOList *coo_list) {
-    // TODO: Sum elements with same coordinates, or assert that there are non!
+void sum_duplicates(COOList *coo_list) {
+
+    size_t written = 1;
+    for (size_t i = 1; i < coo_list->length; i++) {
+
+        COOEntry *last_written = &coo_list->coo_entries[written - 1];
+        if (coo_list->coo_entries[i].col == last_written->col &&
+            coo_list->coo_entries[i].row == last_written->row) {
+            last_written->data += coo_list->coo_entries[i].data;
+        } else {
+            coo_list->coo_entries[written] = coo_list->coo_entries[i];
+            written++;
+        }
+    }
+
+    coo_list->length = written;
+}
+
+CSRMatrix *csr_from_coo(COOList *coo_list) {
+
+    quick_sort(coo_list->coo_entries, coo_list->length, sizeof(COOEntry),
+               compare_row_then_col);
+
+    sum_duplicates(coo_list);
 
     CSRMatrix *csr_matrix = malloc(sizeof(CSRMatrix));
     csr_matrix->rows = coo_list->rows;
@@ -33,9 +55,6 @@ CSRMatrix *csr_from_coo(const COOList *coo_list) {
     csr_matrix->data = malloc(csr_matrix->data_count * sizeof(double));
     csr_matrix->col_index = malloc(csr_matrix->data_count * sizeof(size_t));
     csr_matrix->row_prefix = calloc(csr_matrix->rows + 1, sizeof(size_t));
-
-    quick_sort(coo_list->coo_entries, coo_list->length, sizeof(COOEntry),
-               compare_row_then_col);
 
     for (size_t i = 0; i < coo_list->length; i++) {
         csr_matrix->data[i] = coo_list->coo_entries[i].data;
