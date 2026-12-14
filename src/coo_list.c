@@ -2,6 +2,7 @@
 #include "../include/linear_algebra.h"
 #include <assert.h>
 #include <stdlib.h>
+#include <math.h>
 
 int compare_row_then_col(const void *element1, const void *element2) {
 
@@ -41,12 +42,28 @@ void sum_duplicates(COOList *coo_list) {
     coo_list->length = written;
 }
 
+void remove_zeros(COOList *coo_list) {
+
+	size_t written = 0;
+	for (size_t i = 0; i < coo_list->length; i++) {
+		if (fabs(coo_list->coo_entries[i].data) < 1E-16) {
+			continue;
+		}
+
+		coo_list->coo_entries[written++] = coo_list->coo_entries[i];
+	}
+	coo_list->length = written;
+
+}
+
 CSRMatrix *csr_from_coo(COOList *coo_list) {
+	//TODO remove zero entries
 
     quick_sort(coo_list->coo_entries, coo_list->length, sizeof(COOEntry),
                compare_row_then_col);
 
     sum_duplicates(coo_list);
+	remove_zeros(coo_list);
 
     CSRMatrix *csr_matrix = malloc(sizeof(CSRMatrix));
     csr_matrix->rows = coo_list->rows;
