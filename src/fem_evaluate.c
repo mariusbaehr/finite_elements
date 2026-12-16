@@ -2,11 +2,12 @@
 #include "../include/mesh.h"
 #include <assert.h>
 #include <stdbool.h>
+#include <stdio.h>
 
 // Source:
 // https://stackoverflow.com/questions/2049582/how-to-determine-if-a-point-is-in-a-2d-triangle
 bool point_inside_triangle(double *point, double *v0, double *v1, double *v2) {
-	//TODO: would be saver if point was a matrix view
+    // TODO: would be saver if point was a matrix view
 
     double d0 = (point[0] - v0[0]) * (v1[1] - v0[1]) -
                 (point[1] - v0[1]) * (v1[0] - v0[0]);
@@ -42,9 +43,9 @@ double fem_evaluate(Mesh *mesh, MatrixView *coefficients, MatrixView *x) {
         size_t v1_index = mesh->element_points[e + 1];
         size_t v2_index = mesh->element_points[e + 2];
 
-        double *v0 = mesh->points + 2*v0_index;
-        double *v1 = mesh->points + 2*v1_index;
-        double *v2 = mesh->points + 2*v2_index;
+        double *v0 = mesh->points + 2 * v0_index;
+        double *v1 = mesh->points + 2 * v1_index;
+        double *v2 = mesh->points + 2 * v2_index;
 
         bool inside = point_inside_triangle(x->data, v0, v1, v2);
         if (inside) {
@@ -54,7 +55,8 @@ double fem_evaluate(Mesh *mesh, MatrixView *coefficients, MatrixView *x) {
 
             MatrixView *tmp = matrix_copy(x);
             matrix_axpy(-1, &transform.origin, tmp);
-            MatrixView *x_ref = matrix_zero(tmp->cols, tmp->rows);
+
+            MatrixView *x_ref = matrix_zero(tmp->rows, tmp->cols);
             matrix_gemv(1, &transform.jac_inverse, tmp, 0, x_ref);
 
             double y = ref_basis(volume_type, 0, x_ref) *
