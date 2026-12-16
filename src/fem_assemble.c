@@ -46,7 +46,7 @@ double stiffnes_integrand(MatrixView *x, void *data_) {
     return y;
 }
 
-CSRMatrix *fem_assemble_stiffnes(Mesh *mesh, MatrixView *(*kappa)(MatrixView *),
+COOList *fem_assemble_stiffnes(Mesh *mesh, MatrixView *(*kappa)(MatrixView *),
                                  double (*kappa0)(MatrixView *)) {
 
     size_t volume_index;
@@ -86,9 +86,7 @@ CSRMatrix *fem_assemble_stiffnes(Mesh *mesh, MatrixView *(*kappa)(MatrixView *),
             }
         }
     }
-    CSRMatrix *stiffnes = csr_from_coo(coo_stiffnes);
-    coo_free(coo_stiffnes);
-    return stiffnes;
+    return coo_stiffnes;
 }
 
 typedef struct {
