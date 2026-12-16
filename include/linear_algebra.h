@@ -57,7 +57,7 @@ COOList *coo_list_empty(size_t rows, size_t cols, size_t capacity);
 void coo_push_back(COOList *coo_list, size_t row, size_t col, double data);
 void coo_free(COOList *coo_list);
 
-typedef enum { SUCCESSFUL = 0, MAX_ITERATIONS_REACHED } Status;
+typedef enum { SUCCESSFUL = 0, MAX_ITERATIONS_REACHED = 1} Status;
 Status conjugate_gradient(const CSRMatrix *A, const MatrixView *y,
                           MatrixView *x0, const CSRMatrix *Preconditioner,
                           double tol);
