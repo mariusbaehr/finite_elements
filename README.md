@@ -26,7 +26,7 @@ Use `make` to build. Use `make test` to run all tests.
 # Validation
 
 All components of the FEM solver were tested in combination using the 2D Poisson problem with homogeneous Dirichlet boundary conditions on the unit square:
-$$\begin{cases}\begin{align}-\Delta u & = f && \text{in }\Omega,\\u &=0 &&\text{on }\partial \Omega\end{align}\end{cases}$$
+$$\left{\begin{align}-\Delta u & = f && \text{in }\Omega,\\u &=0 &&\text{on }\partial \Omega\end{align}\right.$$
 For simple test problem $f = 2\pi^2\sin(\pi x)\sin(\pi y)$ on the domain $\Omega = [0,1]\times [0,1]$, where the exact solution is known.
 
 ```
