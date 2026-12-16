@@ -10,6 +10,8 @@ CSRMatrix *fem_assemble_stiffnes(Mesh *mesh, MatrixView *(*kappa)(MatrixView *),
 
 MatrixView *fem_assemble_load(Mesh *mesh, double (*f)(MatrixView *));
 
+void fem_apply_dirichlet(CSRMatrix *stiffnes, MatrixView* load, Mesh *mesh, double (*boundary_value)(MatrixView*));
+
 double fem_evaluate(Mesh *mesh, MatrixView *coefficients, MatrixView *x);
 
 #endif
