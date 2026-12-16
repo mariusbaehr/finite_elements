@@ -62,4 +62,5 @@ Status conjugate_gradient(const CSRMatrix *A, const MatrixView *y,
                           MatrixView *x0, const CSRMatrix *Preconditioner,
                           double tol);
 
+double max_norm(MatrixView *x);
 #endif
