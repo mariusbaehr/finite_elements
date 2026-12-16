@@ -32,8 +32,11 @@ bool* get_dirichlet_boundary(Mesh *mesh) {
 		//TODO general element types
 
 		size_t surface_offset = mesh->element_points_offsets[surface_index];
-		is_dirichlet[surface_offset + 2*e] = true;
-		is_dirichlet[surface_offset + 2*e + 1] = true;
+		size_t node0 = mesh->element_points[surface_offset + 2*e];
+		size_t node1 = mesh->element_points[surface_offset + 2*e + 1];
+
+		is_dirichlet[node0] = true;
+		is_dirichlet[node1] = true;
 	}
 
 	return is_dirichlet;
@@ -57,12 +60,19 @@ void fem_apply_dirichlet(COOList *stiffnes_list, MatrixView* load, Mesh *mesh, d
 
 	}
 
+	for (size_t i = 0; i < mesh->points_count; i++) {
+		if (is_dirichlet[i]) {
+			double* data = &mesh->points[2*i];
+			MatrixView x = {.rows = 2, .cols = 1, .row_stride = 1, .col_stride = 0, .data = data};
+			load->data[load->row_stride * i] = boundary_value(&x);
+		}
+	}
 
 	for (size_t i = 0; i < stiffnes_list->length; i++) {
 
-		COOEntry coo_entry = stiffnes_list->coo_entries[i];
-		if (is_dirichlet[coo_entry.row] || is_dirichlet[coo_entry.col]) {
-			coo_entry.data = 0;
+		COOEntry* coo_entry = &stiffnes_list->coo_entries[i];
+		if (is_dirichlet[coo_entry->row] || is_dirichlet[coo_entry->col]) {
+			coo_entry->data = 0;
 		}
 
 	}
