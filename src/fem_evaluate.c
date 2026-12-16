@@ -34,8 +34,6 @@ double fem_evaluate(Mesh *mesh, MatrixView *coefficients, MatrixView *x) {
     volume_elements(mesh, &volume_index, &volume_type, &volume_point_count,
                     &volume_start, &volume_end);
 
-    double evaluation;
-
     assert(volume_type == TRIANGLE3);
     for (size_t e = volume_start; e < volume_end; e += volume_point_count) {
 
@@ -47,7 +45,7 @@ double fem_evaluate(Mesh *mesh, MatrixView *coefficients, MatrixView *x) {
         double *v1 = mesh->points + 2*v1_index;
         double *v2 = mesh->points + 2*v2_index;
 
-        bool inside = point_inside_triangle(x, v0, v1, v2);
+        bool inside = point_inside_triangle(x->data, v0, v1, v2);
         if (inside) {
 
             ElementTransform transform;
