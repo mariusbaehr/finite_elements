@@ -92,6 +92,11 @@ int main() {
 
     double h[5] = {0.2, 0.1, 0.05, 0.025, 0.0125};
 
+    printf("=======================================\n");
+    printf("  Poisson Equation on Square FEM TEST  \n");
+    printf("=======================================\n");
+    printf(" Mesh size:         Maximum error:\n");
+
     for (size_t i = 0; i < 5; i++) {
         char path[100];
         snprintf(path, sizeof(path), "meshes/unit_square_%.4f.msh", h[i]);
@@ -139,7 +144,7 @@ int main() {
 
         matrix_axpy(-1, exact_solution_evaluation, fem_solution_evaluation);
         double max = max_norm(fem_solution_evaluation);
-        printf("Mesh precision = %lf; max error = %lf\n", h[i], max);
+        printf(" %-12.6lf       %12.4e\n", h[i], max);
 
         matrix_free(exact_solution_evaluation);
         matrix_free(fem_solution_evaluation);
