@@ -34,7 +34,7 @@ u &= 0 && \text{on } \partial \Omega.
 \end{aligned}
 $$
 
-For simple test problem $f = 2\pi^2\sin(\pi x)\sin(\pi y)$ on the domain $\Omega = [0,1]\times [0,1]$, where the exact solution is known.
+For the simple test problem $f = 2\pi^2\sin(\pi x)\sin(\pi y)$ on the domain $\Omega = [0,1]\times [0,1]$, where the exact solution is known.
 
 ```
 =======================================
