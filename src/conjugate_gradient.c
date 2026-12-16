@@ -15,8 +15,10 @@ Status conjugate_gradient(const CSRMatrix *A, const MatrixView *y,
     assert(y->cols == 1);
     assert(x0->rows == rows);
     assert(x0->cols == 1);
-    assert(Preconditioner->rows == rows);
-    assert(Preconditioner->cols == rows);
+	if (Preconditioner != NULL) {
+    	assert(Preconditioner->rows == rows);
+    	assert(Preconditioner->cols == rows);
+	}
 
     Status status = MAX_ITERATIONS_REACHED;
 
@@ -24,7 +26,12 @@ Status conjugate_gradient(const CSRMatrix *A, const MatrixView *y,
     csr_gemv(-1, A, x0, 1, residual);
 
     MatrixView *descent_direction = matrix_zero(rows, 1);
-    csr_gemv(1, Preconditioner, residual, 0, descent_direction);
+
+	if (Preconditioner != NULL) {
+    	csr_gemv(1, Preconditioner, residual, 0, descent_direction);
+	} else {
+		matrix_axpy(1,residual,descent_direction);
+	}
 
     MatrixView *preconditioner_times_residual = matrix_copy(descent_direction);
 
@@ -45,7 +52,12 @@ Status conjugate_gradient(const CSRMatrix *A, const MatrixView *y,
 
         matrix_axpy(step_length, descent_direction, x0);
         matrix_axpy(-1 * step_length, conjugate_descent_direction, residual);
-        csr_gemv(1, Preconditioner, residual, 0, preconditioner_times_residual);
+		if (Preconditioner != NULL) {
+        	csr_gemv(1, Preconditioner, residual, 0, preconditioner_times_residual);
+		} else {
+			matrix_scale(0, preconditioner_times_residual);
+			matrix_axpy(1,residual,preconditioner_times_residual);
+		}
 
         descent_multiplier = 1 / squared_error;
         squared_error =
