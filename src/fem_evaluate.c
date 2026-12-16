@@ -6,6 +6,7 @@
 // Source:
 // https://stackoverflow.com/questions/2049582/how-to-determine-if-a-point-is-in-a-2d-triangle
 bool point_inside_triangle(double *point, double *v0, double *v1, double *v2) {
+	//TODO: would be saver if point was a matrix view
 
     double d0 = (point[0] - v0[0]) * (v1[1] - v0[1]) -
                 (point[1] - v0[1]) * (v1[0] - v0[0]);
