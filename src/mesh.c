@@ -34,6 +34,7 @@ Mesh *mesh_read(char *path) {
 
     int ierr = 0;
     gmshInitialize(0, NULL, 0, 0, &ierr);
+    gmshOptionSetNumber("General.Terminal", 0, &ierr);
 
     gmshOpen(path, &ierr);
 
