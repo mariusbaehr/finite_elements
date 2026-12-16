@@ -3,6 +3,7 @@
 #include <assert.h>
 #include <math.h>
 #include <stdbool.h>
+#include <stdio.h>
 
 size_t element_type_point_count(ElementType element_type) {
     switch (element_type) {
@@ -107,6 +108,7 @@ MatrixView *grad_ref_basis(ElementType element_type, size_t loc_index,
         return grad;
 
     default:
+		fprintf(stderr, "Error in grad_base_ref: Unsupported element type = %d\n", element_type);
         assert(false);
     }
 }
