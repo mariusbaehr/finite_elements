@@ -2,7 +2,7 @@
 #include <assert.h>
 #include <string.h>
 
-size_t CG_MAX_ITERATIONS = 100;
+size_t CG_MAX_ITERATIONS = 200;
 
 Status conjugate_gradient(const CSRMatrix *A, const MatrixView *y,
                           MatrixView *x0, const CSRMatrix *Preconditioner,
