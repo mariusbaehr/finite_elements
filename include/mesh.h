@@ -5,7 +5,7 @@
 #include <stdlib.h>
 
 typedef enum {
-	POINT1,
+    POINT1,
     LINE2,
     LINE3,
     TRIANGLE3,

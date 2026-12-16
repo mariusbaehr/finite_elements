@@ -7,8 +7,8 @@
 
 size_t element_type_point_count(ElementType element_type) {
     switch (element_type) {
-	case POINT1:
-		return 1;
+    case POINT1:
+        return 1;
     case LINE2:
         return 2;
     case LINE3:
@@ -27,8 +27,8 @@ size_t element_type_point_count(ElementType element_type) {
 size_t element_type_topological_dimension(ElementType element_type) {
 
     switch (element_type) {
-	case POINT1:
-		return 0;
+    case POINT1:
+        return 0;
     case LINE2:
         return 1;
     case LINE3:
@@ -108,7 +108,9 @@ MatrixView *grad_ref_basis(ElementType element_type, size_t loc_index,
         return grad;
 
     default:
-		fprintf(stderr, "Error in grad_base_ref: Unsupported element type = %d\n", element_type);
+        fprintf(stderr,
+                "Error in grad_base_ref: Unsupported element type = %d\n",
+                element_type);
         assert(false);
     }
 }

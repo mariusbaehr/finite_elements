@@ -47,7 +47,7 @@ double stiffnes_integrand(MatrixView *x, void *data_) {
 }
 
 COOList *fem_assemble_stiffnes(Mesh *mesh, MatrixView *(*kappa)(MatrixView *),
-                                 double (*kappa0)(MatrixView *)) {
+                               double (*kappa0)(MatrixView *)) {
 
     size_t volume_index;
     ElementType volume_type;
