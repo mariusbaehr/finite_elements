@@ -19,7 +19,10 @@ ElementType gmsh_type_translator(int gmsh_type) {
         return TRIANGLE6;
     case 9:
         return TETRAHEDRON4;
+	case 15:
+		return POINT1;
     default:
+		fprintf(stderr,"Error: Not supported type = %d\n", gmsh_type);
         assert(false);
     }
 }
